@@ -1,0 +1,82 @@
+﻿<Window x:Class="BookManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookManager"
+        mc:Ignorable="d"
+        Title="Book Manager" Height="600" Width="900">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="Book Management System" 
+                   FontSize="24" FontWeight="Bold" Margin="0,0,0,10"/>
+        
+        <!-- DataGrid -->
+        <DataGrid Grid.Row="1" Name="BooksDataGrid" 
+                  AutoGenerateColumns="False"
+                  SelectionMode="Single"
+                  CanUserAddRows="False"
+                  SelectionChanged="BooksDataGrid_SelectionChanged"
+                  Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="Author" Binding="{Binding Author}" Width="200"/>
+                <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="150"/>
+                <DataGridTextColumn Header="Year" Binding="{Binding PublicationYear}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        
+        <!-- Form and Buttons -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- Input Form -->
+            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="150"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Row 1 -->
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Title:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" Name="TitleTextBox" Margin="0,0,10,5"/>
+                    
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="Author:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="0" Grid.Column="3" Name="AuthorTextBox" Margin="0,0,0,5"/>
+                    
+                    <!-- Row 2 -->
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="ISBN:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" Name="ISBNTextBox" Margin="0,0,10,0"/>
+                    
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="Year:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBox Grid.Row="1" Grid.Column="3" Name="YearTextBox"/>
+                </Grid>
+            </StackPanel>
+            
+            <!-- Action Buttons -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Name="AddButton" Content="Add" Width="80" Height="30" Margin="0,0,5,0" Click="AddButton_Click"/>
+                <Button Name="UpdateButton" Content="Update" Width="80" Height="30" Margin="0,0,5,0" Click="UpdateButton_Click" IsEnabled="False"/>
+                <Button Name="DeleteButton" Content="Delete" Width="80" Height="30" Margin="0,0,5,0" Click="DeleteButton_Click" IsEnabled="False"/>
+                <Button Name="ClearButton" Content="Clear" Width="80" Height="30" Click="ClearButton_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
