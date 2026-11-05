@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿using BookManager.Models;
+using BookManager.Repository;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace BookManager;
