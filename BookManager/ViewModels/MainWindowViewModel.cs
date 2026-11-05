@@ -53,14 +53,16 @@ public partial class MainWindowViewModel : ObservableObject
     }
 
     // shows the selected book in the input form
-    private void BooksDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    // mvvm toolkit recognises the methods name and automatically calls it when selectedbook changes.
+    // value is the selected book
+    partial void OnSelectedBookChanged(Book? value)
     {
-        if (SelectedBook != null)
+        if (value != null)
         {
-            TitleTextBox = SelectedBook.Title;
-            AuthorTextBox = SelectedBook.Author ?? string.Empty;
-            ISBNTextBox = SelectedBook.ISBN ?? string.Empty;
-            YearTextBox = SelectedBook.PublicationYear.ToString() ?? string.Empty;
+            TitleTextBox = value.Title;
+            AuthorTextBox = value.Author ?? string.Empty;
+            ISBNTextBox = value.ISBN ?? string.Empty;
+            YearTextBox = value.PublicationYear.ToString() ?? string.Empty;
         }
     }
 
