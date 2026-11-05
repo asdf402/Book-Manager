@@ -35,6 +35,8 @@ public partial class MainWindowViewModel : ObservableObject
     [ObservableProperty]
     public partial string YearTextBox { get; set; } = string.Empty;
 
+    public event Action<string>? FocusRequested;
+
     public MainWindowViewModel(BookRepository repository)
     {
         _repository = repository;
@@ -178,28 +180,28 @@ public partial class MainWindowViewModel : ObservableObject
         if (string.IsNullOrWhiteSpace(TitleTextBox))
         {
             MessageBox.Show("Please enter a title.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
-            TitleTextBox.Focus();
+            FocusRequested?.Invoke("TitleInput");
             return false;
         }
 
         if (string.IsNullOrWhiteSpace(AuthorTextBox))
         {
             MessageBox.Show("Please enter an author.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
-            AuthorTextBox.Focus();
+            FocusRequested?.Invoke("AuthorInput");
             return false;
         }
 
         if (string.IsNullOrWhiteSpace(ISBNTextBox))
         {
             MessageBox.Show("Please enter an ISBN.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
-            ISBNTextBox.Focus();
+            FocusRequested?.Invoke("ISBNInput");
             return false;
         }
 
         if (string.IsNullOrWhiteSpace(YearTextBox) || !int.TryParse(YearTextBox, out int year) || year < 1000 || year > 9999)
         {
             MessageBox.Show("Please enter a valid publication year (1000-9999).", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
-            YearTextBox.Focus();
+            FocusRequested?.Invoke("YearInput");
             return false;
         }
 

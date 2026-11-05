@@ -57,20 +57,20 @@
                     
                     <!-- Row 1 -->
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Title:" VerticalAlignment="Center" Margin="0,0,10,5"/>
-                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding TitleTextBox}" Margin="0,0,10,5"/>
+                    <TextBox x:Name="TitleInput" Grid.Row="0" Grid.Column="1" Text="{Binding TitleTextBox}" Margin="0,0,10,5"/>
                     
                     <TextBlock Grid.Row="0" Grid.Column="2" Text="Author:" VerticalAlignment="Center" Margin="0,0,10,5"/>
-                    <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding AuthorTextBox}" Margin="0,0,0,5"/>
+                    <TextBox x:Name="AuthorInput" Grid.Row="0" Grid.Column="3" Text="{Binding AuthorTextBox}" Margin="0,0,0,5"/>
                     
                     <!-- Row 2 -->
                     <TextBlock Grid.Row="1" Grid.Column="0" Text="ISBN:" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ISBNTextBox}" Margin="0,0,10,0"/>
+                    <TextBox x:Name="ISBNInput" Grid.Row="1" Grid.Column="1" Text="{Binding ISBNTextBox}" Margin="0,0,10,0"/>
                     
                     <TextBlock Grid.Row="1" Grid.Column="2" Text="Year:" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                    <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding YearTextBox}"/>
+                    <TextBox x:Name="YearInput" Grid.Row="1" Grid.Column="3" Text="{Binding YearTextBox}"/>
                 </Grid>
             </StackPanel>
-            
+
             <!-- Action Buttons -->
             <StackPanel Grid.Column="1" Orientation="Horizontal">
                 <Button Content="Add" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding AddButton_Click}"/>
