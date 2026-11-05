@@ -35,9 +35,9 @@ public partial class MainWindowViewModel : ObservableObject
     [ObservableProperty]
     public partial string YearTextBox { get; set; } = string.Empty;
 
-    public MainWindowViewModel()
+    public MainWindowViewModel(BookRepository repository)
     {
-        _repository = new BookRepository();
+        _repository = repository;
         LoadBooks();
     }
 
