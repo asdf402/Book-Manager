@@ -74,8 +74,8 @@
             <!-- Action Buttons -->
             <StackPanel Grid.Column="1" Orientation="Horizontal">
                 <Button Content="Add" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding AddButton_ClickCommand}"/>
-                <Button Content="Update" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding UpdateButton_ClickCommand}" IsEnabled="False"/>
-                <Button Content="Delete" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding DeleteButton_ClickCommand}" IsEnabled="False"/>
+                <Button Content="Update" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding UpdateButton_ClickCommand}"/>
+                <Button Content="Delete" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding DeleteButton_ClickCommand}"/>
                 <Button Content="Clear" Width="80" Height="30" Command="{Binding ClearButton_ClickCommand}"/>
             </StackPanel>
         </Grid>
