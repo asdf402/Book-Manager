@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace BookManager;
+namespace BookManager.Models;
 
 /// <summary>
 /// Represents a book entity

@@ -1,4 +1,6 @@
-namespace BookManager;
+using BookManager.Models;
+
+namespace BookManager.Repository;
 
 /// <summary>
 /// In-memory repository for managing Book objects

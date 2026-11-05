@@ -1,0 +1,9 @@
+restructure into directories
+migrate code behinde from MainWindow.xaml.cs to MainWindowViewModel.cs
+	-> copy everything over
+	-> write minimum code in xaml.cs
+	-> create Bindings in view for viewmodel
+	-> remove unnesessary name attributes
+	
+abstract the message boxes away from the view model
+inject dependencies through the constructor
