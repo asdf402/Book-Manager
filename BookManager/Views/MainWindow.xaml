@@ -19,12 +19,11 @@
         
         <!-- DataGrid -->
         <DataGrid Grid.Row="1"
-                  ItemsSource="{Binding Books}"
-                  SelectedItem="{Binding SelectedBook}"
+                  ItemsSource="{Binding BooksDataGrid}"
                   AutoGenerateColumns="False"
                   SelectionMode="Single"
+                  SelectedItem="{Binding SelectedBook}"
                   CanUserAddRows="False"
-                  SelectionChanged="BooksDataGrid_SelectionChanged"
                   Margin="0,0,0,10">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" IsReadOnly="True"/>
@@ -74,10 +73,10 @@
             
             <!-- Action Buttons -->
             <StackPanel Grid.Column="1" Orientation="Horizontal">
-                <Button Name="AddButton" Content="Add" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding AddButton_Click}"/>
-                <Button Name="UpdateButton" Content="Update" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding UpdateButton_Click}" IsEnabled="False"/>
-                <Button Name="DeleteButton" Content="Delete" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding DeleteButton_Click}" IsEnabled="False"/>
-                <Button Name="ClearButton" Content="Clear" Width="80" Height="30" Command="{Binding ClearButton_Click}"/>
+                <Button Content="Add" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding AddButton_Click}"/>
+                <Button Content="Update" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding UpdateButton_Click}" IsEnabled="False"/>
+                <Button Content="Delete" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding DeleteButton_Click}" IsEnabled="False"/>
+                <Button Content="Clear" Width="80" Height="30" Command="{Binding ClearButton_Click}"/>
             </StackPanel>
         </Grid>
     </Grid>

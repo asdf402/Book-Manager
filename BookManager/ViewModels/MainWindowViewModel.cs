@@ -14,7 +14,7 @@ public partial class MainWindowViewModel : ObservableObject
 {
     private readonly BookRepository _repository;
 
-    public ObservableCollection<Book> Books { get; } = new();
+    public ObservableCollection<Book> BooksDataGrid { get; } = new();
 
     // generates the get and set logic automatically
     [ObservableProperty]
@@ -40,8 +40,12 @@ public partial class MainWindowViewModel : ObservableObject
 
     private void LoadBooks()
     {
-        BooksDataGrid.ItemsSource = null;
-        BooksDataGrid.ItemsSource = _repository.GetAllBooks();
+        BooksDataGrid.Clear();
+
+        foreach (Book book in _repository.GetAllBooks())
+        {
+            BooksDataGrid.Add(book);
+        }
     }
 
     private void BooksDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
