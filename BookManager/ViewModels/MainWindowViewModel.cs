@@ -4,7 +4,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Windows;
-using System.Windows.Controls;
 
 namespace BookManager.ViewModels;
 
@@ -72,7 +71,9 @@ public partial class MainWindowViewModel : ObservableObject
         return SelectedBook != null;
     }
 
-    private void AddButton_Click(object sender, RoutedEventArgs e)
+    // replaces the click event handler
+    [RelayCommand]
+    private void AddButton_Click()
     {
         if (ValidateInput())
         {
@@ -155,21 +156,21 @@ public partial class MainWindowViewModel : ObservableObject
         }
     }
 
-    private void ClearButton_Click(object sender, RoutedEventArgs e)
+    // replaces the click event handler
+    [RelayCommand]
+    private void ClearButton_Click()
     {
         ClearForm();
     }
 
+    // the buttons schould automatically update because of the selectedbook changed value
     private void ClearForm()
     {
         TitleTextBox = string.Empty;
         AuthorTextBox = string.Empty;
         ISBNTextBox = string.Empty;
         YearTextBox = string.Empty;
-        BooksDataGrid.SelectedItem = null;
         SelectedBook = null;
-        UpdateButton.IsEnabled = false;
-        DeleteButton.IsEnabled = false;
     }
 
     private bool ValidateInput()
