@@ -1,5 +1,6 @@
 ﻿using BookManager.Repository;
 using BookManager.ViewModels;
+using BookManager.Services;
 using System.Windows;
 
 namespace BookManager;
@@ -10,7 +11,8 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
-        MainWindowViewModel mainWindowViewModel = new MainWindowViewModel(new BookRepository());
+        MainWindowViewModel mainWindowViewModel =
+            new MainWindowViewModel(new BookRepository(), new MessageService());
 
         DataContext = mainWindowViewModel;
         mainWindowViewModel.FocusRequested += FocusInput;

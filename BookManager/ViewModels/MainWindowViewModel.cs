@@ -1,5 +1,6 @@
 ﻿using BookManager.Models;
 using BookManager.Repository;
+using BookManager.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
@@ -13,6 +14,7 @@ namespace BookManager.ViewModels;
 public partial class MainWindowViewModel : ObservableObject
 {
     private readonly BookRepository _repository;
+    private readonly IMessageService _messageService;
 
     public ObservableCollection<Book> BooksDataGrid { get; } = new();
 
@@ -37,9 +39,10 @@ public partial class MainWindowViewModel : ObservableObject
 
     public event Action<string>? FocusRequested;
 
-    public MainWindowViewModel(BookRepository repository)
+    public MainWindowViewModel(BookRepository repository, IMessageService messageService)
     {
         _repository = repository;
+        _messageService = messageService;
         LoadBooks();
     }
 
@@ -90,7 +93,7 @@ public partial class MainWindowViewModel : ObservableObject
             _repository.AddBook(newBook);
             LoadBooks();
             ClearForm();
-            MessageBox.Show("Book added successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            _messageService.ShowInformation("Book added successfully!", "Success");
         }
     }
 
@@ -100,7 +103,7 @@ public partial class MainWindowViewModel : ObservableObject
     {
         if (SelectedBook == null)
         {
-            MessageBox.Show("Please select a book to update.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+            _messageService.ShowWarning("Please select a book to update.", "Warning");
             return;
         }
 
@@ -119,11 +122,11 @@ public partial class MainWindowViewModel : ObservableObject
             {
                 LoadBooks();
                 ClearForm();
-                MessageBox.Show("Book updated successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                _messageService.ShowInformation("Book updated successfully!", "Success");
             }
             else
             {
-                MessageBox.Show("Failed to update book.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                _messageService.ShowError("Failed to update book.", "Error");
             }
         }
     }
@@ -134,26 +137,23 @@ public partial class MainWindowViewModel : ObservableObject
     {
         if (SelectedBook == null)
         {
-            MessageBox.Show("Please select a book to delete.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+            _messageService.ShowWarning("Please select a book to delete.", "Warning");
             return;
         }
 
-        var result = MessageBox.Show($"Are you sure you want to delete '{SelectedBook.Title}'?",
-                                    "Confirm Delete",
-                                    MessageBoxButton.YesNo,
-                                    MessageBoxImage.Question);
+        var result = _messageService.ShowConfirmation($"Are you sure you want to delete '{SelectedBook.Title}'?", "Confirm Delete");
 
-        if (result == MessageBoxResult.Yes)
+        if (result)
         {
             if (_repository.DeleteBook(SelectedBook.Id))
             {
                 LoadBooks();
                 ClearForm();
-                MessageBox.Show("Book deleted successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                _messageService.ShowInformation("Book deleted successfully!", "Success");
             }
             else
             {
-                MessageBox.Show("Failed to delete book.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                _messageService.ShowError("Failed to delete book.", "Error");
             }
         }
     }
@@ -179,28 +179,28 @@ public partial class MainWindowViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(TitleTextBox))
         {
-            MessageBox.Show("Please enter a title.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            _messageService.ShowWarning("Please enter a title.", "Validation Error");
             FocusRequested?.Invoke("TitleInput");
             return false;
         }
 
         if (string.IsNullOrWhiteSpace(AuthorTextBox))
         {
-            MessageBox.Show("Please enter an author.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            _messageService.ShowWarning("Please enter an author.", "Validation Error");
             FocusRequested?.Invoke("AuthorInput");
             return false;
         }
 
         if (string.IsNullOrWhiteSpace(ISBNTextBox))
         {
-            MessageBox.Show("Please enter an ISBN.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            _messageService.ShowWarning("Please enter an ISBN.", "Validation Error");
             FocusRequested?.Invoke("ISBNInput");
             return false;
         }
 
         if (string.IsNullOrWhiteSpace(YearTextBox) || !int.TryParse(YearTextBox, out int year) || year < 1000 || year > 9999)
         {
-            MessageBox.Show("Please enter a valid publication year (1000-9999).", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            _messageService.ShowWarning("Please enter a valid publication year (1000-9999).", "Validation Error");
             FocusRequested?.Invoke("YearInput");
             return false;
         }
