@@ -18,7 +18,9 @@
                    FontSize="24" FontWeight="Bold" Margin="0,0,0,10"/>
         
         <!-- DataGrid -->
-        <DataGrid Grid.Row="1" Name="BooksDataGrid" 
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Books}"
+                  SelectedItem="{Binding SelectedBook}"
                   AutoGenerateColumns="False"
                   SelectionMode="Single"
                   CanUserAddRows="False"
@@ -56,26 +58,26 @@
                     
                     <!-- Row 1 -->
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Title:" VerticalAlignment="Center" Margin="0,0,10,5"/>
-                    <TextBox Grid.Row="0" Grid.Column="1" Name="TitleTextBox" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding TitleTextBox}" Margin="0,0,10,5"/>
                     
                     <TextBlock Grid.Row="0" Grid.Column="2" Text="Author:" VerticalAlignment="Center" Margin="0,0,10,5"/>
-                    <TextBox Grid.Row="0" Grid.Column="3" Name="AuthorTextBox" Margin="0,0,0,5"/>
+                    <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding AuthorTextBox}" Margin="0,0,0,5"/>
                     
                     <!-- Row 2 -->
                     <TextBlock Grid.Row="1" Grid.Column="0" Text="ISBN:" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                    <TextBox Grid.Row="1" Grid.Column="1" Name="ISBNTextBox" Margin="0,0,10,0"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ISBNTextBox}" Margin="0,0,10,0"/>
                     
                     <TextBlock Grid.Row="1" Grid.Column="2" Text="Year:" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                    <TextBox Grid.Row="1" Grid.Column="3" Name="YearTextBox"/>
+                    <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding YearTextBox}"/>
                 </Grid>
             </StackPanel>
             
             <!-- Action Buttons -->
             <StackPanel Grid.Column="1" Orientation="Horizontal">
-                <Button Name="AddButton" Content="Add" Width="80" Height="30" Margin="0,0,5,0" Click="AddButton_Click"/>
-                <Button Name="UpdateButton" Content="Update" Width="80" Height="30" Margin="0,0,5,0" Click="UpdateButton_Click" IsEnabled="False"/>
-                <Button Name="DeleteButton" Content="Delete" Width="80" Height="30" Margin="0,0,5,0" Click="DeleteButton_Click" IsEnabled="False"/>
-                <Button Name="ClearButton" Content="Clear" Width="80" Height="30" Click="ClearButton_Click"/>
+                <Button Name="AddButton" Content="Add" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding AddButton_Click}"/>
+                <Button Name="UpdateButton" Content="Update" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding UpdateButton_Click}" IsEnabled="False"/>
+                <Button Name="DeleteButton" Content="Delete" Width="80" Height="30" Margin="0,0,5,0" Command="{Binding DeleteButton_Click}" IsEnabled="False"/>
+                <Button Name="ClearButton" Content="Clear" Width="80" Height="30" Command="{Binding ClearButton_Click}"/>
             </StackPanel>
         </Grid>
     </Grid>
