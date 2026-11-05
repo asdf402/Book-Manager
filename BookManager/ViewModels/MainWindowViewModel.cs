@@ -1,9 +1,10 @@
 ﻿using BookManager.Models;
 using BookManager.Repository;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
-using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace BookManager.ViewModels;
 
@@ -18,19 +19,22 @@ public partial class MainWindowViewModel : ObservableObject
 
     // generates the get and set logic automatically
     [ObservableProperty]
+    // if SelectedBook changes notifies the relycommand of UpdateButton_Click
+    [NotifyCanExecuteChangedFor(nameof(UpdateButton_ClickCommand))]
+    [NotifyCanExecuteChangedFor(nameof(DeleteButton_ClickCommand))]
     public partial Book? SelectedBook { get; set; }
 
     [ObservableProperty]
-    public partial string TitleTextBox { get; set; }
+    public partial string TitleTextBox { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string AuthorTextBox { get; set; }
+    public partial string AuthorTextBox { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string ISBNTextBox { get; set; }
+    public partial string ISBNTextBox { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string YearTextBox { get; set; }
+    public partial string YearTextBox { get; set; } = string.Empty;
 
     public MainWindowViewModel()
     {
@@ -48,25 +52,22 @@ public partial class MainWindowViewModel : ObservableObject
         }
     }
 
+    // shows the selected book in the input form
     private void BooksDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        SelectedBook = BooksDataGrid.SelectedItem as Book;
-
         if (SelectedBook != null)
         {
             TitleTextBox = SelectedBook.Title;
-            AuthorTextBox = SelectedBook.Author;
-            ISBNTextBox = SelectedBook.ISBN;
-            YearTextBox = SelectedBook.PublicationYear.ToString();
+            AuthorTextBox = SelectedBook.Author ?? string.Empty;
+            ISBNTextBox = SelectedBook.ISBN ?? string.Empty;
+            YearTextBox = SelectedBook.PublicationYear.ToString() ?? string.Empty;
+        }
+    }
 
-            UpdateButton.IsEnabled = true;
-            DeleteButton.IsEnabled = true;
-        }
-        else
-        {
-            UpdateButton.IsEnabled = false;
-            DeleteButton.IsEnabled = false;
-        }
+    // determens if a book is selected
+    private bool CanModifyBook()
+    {
+        return SelectedBook != null;
     }
 
     private void AddButton_Click(object sender, RoutedEventArgs e)
@@ -88,7 +89,9 @@ public partial class MainWindowViewModel : ObservableObject
         }
     }
 
-    private void UpdateButton_Click(object sender, RoutedEventArgs e)
+    // checks if a book is selected and only allow execution if true
+    [RelayCommand(CanExecute = nameof(CanModifyBook))]
+    private void UpdateButton_Click()
     {
         if (SelectedBook == null)
         {
@@ -120,7 +123,9 @@ public partial class MainWindowViewModel : ObservableObject
         }
     }
 
-    private void DeleteButton_Click(object sender, RoutedEventArgs e)
+    // checks if a book is selected and only allow execution if true
+    [RelayCommand(CanExecute = nameof(CanModifyBook))]
+    private void DeleteButton_Click()
     {
         if (SelectedBook == null)
         {
