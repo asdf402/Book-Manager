@@ -4,7 +4,6 @@ using BookManager.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
-using System.Windows;
 
 namespace BookManager.ViewModels;
 
@@ -20,9 +19,9 @@ public partial class MainWindowViewModel : ObservableObject
 
     // generates the get and set logic automatically
     [ObservableProperty]
-    // if SelectedBook changes notifies the relycommand of UpdateButton_Click
-    [NotifyCanExecuteChangedFor(nameof(UpdateButton_ClickCommand))]
-    [NotifyCanExecuteChangedFor(nameof(DeleteButton_ClickCommand))]
+    // notifies the update and delete commands when SelectedBook changes.
+    [NotifyCanExecuteChangedFor(nameof(UpdateBookCommand))]
+    [NotifyCanExecuteChangedFor(nameof(DeleteBookCommand))]
     public partial Book? SelectedBook { get; set; }
 
     [ObservableProperty]
@@ -78,7 +77,7 @@ public partial class MainWindowViewModel : ObservableObject
 
     // replaces the click event handler
     [RelayCommand]
-    private void AddButton_Click()
+    private void AddBook()
     {
         if (ValidateInput())
         {
@@ -99,7 +98,7 @@ public partial class MainWindowViewModel : ObservableObject
 
     // checks if a book is selected and only allow execution if true
     [RelayCommand(CanExecute = nameof(CanModifyBook))]
-    private void UpdateButton_Click()
+    private void UpdateBook()
     {
         if (SelectedBook == null)
         {
@@ -133,7 +132,7 @@ public partial class MainWindowViewModel : ObservableObject
 
     // checks if a book is selected and only allow execution if true
     [RelayCommand(CanExecute = nameof(CanModifyBook))]
-    private void DeleteButton_Click()
+    private void DeleteBook()
     {
         if (SelectedBook == null)
         {
@@ -141,7 +140,8 @@ public partial class MainWindowViewModel : ObservableObject
             return;
         }
 
-        var result = _messageService.ShowConfirmation($"Are you sure you want to delete '{SelectedBook.Title}'?", "Confirm Delete");
+        var result = _messageService.ShowConfirmation(
+            $"Are you sure you want to delete '{SelectedBook.Title}'?", "Confirm Delete");
 
         if (result)
         {
@@ -158,14 +158,8 @@ public partial class MainWindowViewModel : ObservableObject
         }
     }
 
-    // replaces the click event handler
-    [RelayCommand]
-    private void ClearButton_Click()
-    {
-        ClearForm();
-    }
-
     // the buttons schould automatically update because of the selectedbook changed value
+    [RelayCommand]
     private void ClearForm()
     {
         TitleTextBox = string.Empty;
@@ -198,9 +192,14 @@ public partial class MainWindowViewModel : ObservableObject
             return false;
         }
 
-        if (string.IsNullOrWhiteSpace(YearTextBox) || !int.TryParse(YearTextBox, out int year) || year < 1000 || year > 9999)
+        if (string.IsNullOrWhiteSpace(YearTextBox) ||
+            !int.TryParse(YearTextBox, out int year) ||
+            year < 1000 ||
+            year > 9999)
         {
-            _messageService.ShowWarning("Please enter a valid publication year (1000-9999).", "Validation Error");
+            _messageService.ShowWarning(
+                "Please enter a valid publication year (1000-9999).",
+                "Validation Error");
             FocusRequested?.Invoke("YearInput");
             return false;
         }
