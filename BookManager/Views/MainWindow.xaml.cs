@@ -7,12 +7,9 @@ namespace BookManager;
 
 public partial class MainWindow : Window
 {
-    public MainWindow()
+    public MainWindow(MainWindowViewModel mainWindowViewModel)
     {
         InitializeComponent();
-
-        MainWindowViewModel mainWindowViewModel =
-            new MainWindowViewModel(new BookRepository(), new MessageService());
 
         DataContext = mainWindowViewModel;
         mainWindowViewModel.FocusRequested += FocusInput;
